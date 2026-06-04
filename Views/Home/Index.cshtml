@@ -1,0 +1,74 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <div class="row align-items-end">
+            <div class="col-xl-8 col-lg-9">
+                <p class="eyebrow">Cookery lessons, recipes, and contests</p>
+                <h1>James Thew Cookery Recipe Website</h1>
+                <p class="lead">
+                    Learn confident home cooking through free recipes, member-only collections,
+                    practical kitchen tips, and community cooking contests.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-brand btn-lg" asp-controller="Recipes" asp-action="Index">Browse Recipes</a>
+                    <a class="btn btn-ghost-light btn-lg" asp-controller="Tips" asp-action="Index">View Tips</a>
+                    <a class="btn btn-ghost-light btn-lg" asp-controller="Contests" asp-action="Index">Join Contests</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container about-band">
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-5">
+            <img class="about-photo" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80" alt="Chef preparing fresh ingredients in a kitchen" />
+        </div>
+        <div class="col-lg-7">
+            <p class="eyebrow text-accent">About James Thew</p>
+            <h2 class="section-title">Practical cooking for people who want repeatable results.</h2>
+            <p class="section-copy">
+                James Thew focuses on simple methods, reliable techniques, and recipes that home cooks
+                can repeat confidently. The site combines free learning material with a richer member
+                library and a contest area for the cooking community.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="container pb-5">
+    <div class="section-heading">
+        <p class="eyebrow text-accent">What you can do</p>
+        <h2 class="section-title">Explore, cook, save, and compete.</h2>
+    </div>
+    <div class="row g-3">
+    <div class="col-md-4">
+        <div class="feature-card feature-card-lift h-100">
+            <div class="feature-icon">01</div>
+            <h2 class="h5">Free Access</h2>
+            <p>Guests can explore selected recipes and kitchen tips before joining.</p>
+            <a class="text-link" asp-controller="Recipes" asp-action="Index">Start browsing</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card feature-card-lift h-100">
+            <div class="feature-icon">02</div>
+            <h2 class="h5">Member Recipes</h2>
+            <p>Registered members can access the full library and manage their own content.</p>
+            <a class="text-link" asp-controller="Subscriptions" asp-action="Select">View plans</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card feature-card-lift h-100">
+            <div class="feature-icon">03</div>
+            <h2 class="h5">Admin Control</h2>
+            <p>James Thew can manage users, content, contests, feedback, announcements, and FAQ.</p>
+            <a class="text-link" asp-controller="Announcements" asp-action="Index">Announcements</a>
+        </div>
+    </div>
+    </div>
+</section>

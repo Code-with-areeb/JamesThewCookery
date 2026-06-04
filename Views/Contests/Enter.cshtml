@@ -1,0 +1,34 @@
+@model ContestEntryFormViewModel
+@{
+    ViewData["Title"] = "Enter Contest";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <h1 class="h3">Enter @Model.ContestTitle</h1>
+        <form asp-action="Enter" method="post" class="form-panel">
+            <input type="hidden" asp-for="ContestId" />
+            <input type="hidden" asp-for="ContestTitle" />
+            <div class="mb-3">
+                <label asp-for="ParticipantName" class="form-label"></label>
+                <input asp-for="ParticipantName" class="form-control" />
+                <span asp-validation-for="ParticipantName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ParticipantEmail" class="form-label"></label>
+                <input asp-for="ParticipantEmail" class="form-control" />
+                <span asp-validation-for="ParticipantEmail" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="EntryDescription" class="form-label"></label>
+                <textarea asp-for="EntryDescription" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="EntryDescription" class="text-danger"></span>
+            </div>
+            <button class="btn btn-warning" type="submit">Submit Entry</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

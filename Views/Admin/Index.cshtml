@@ -1,0 +1,51 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container page-shell">
+<div class="row g-4">
+    <aside class="col-lg-3">
+        <partial name="_AdminNav" />
+    </aside>
+    <section class="col-lg-9">
+        <div class="page-heading mb-4">
+            <p class="eyebrow text-accent">Owner control room</p>
+            <h1>Admin Dashboard</h1>
+            <p>Protected owner area for James Thew.</p>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="metric-card">
+                    <h2 class="h5">Users</h2>
+                    <p class="display-6">@Model.UserCount</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="metric-card">
+                    <h2 class="h5">Recipes</h2>
+                    <p class="display-6">@Model.RecipeCount</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="metric-card">
+                    <h2 class="h5">Tips</h2>
+                    <p class="display-6">@Model.TipCount</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="metric-card">
+                    <h2 class="h5">Contests</h2>
+                    <p class="display-6">@Model.ContestCount</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="metric-card">
+                    <h2 class="h5">Feedback</h2>
+                    <p class="display-6">@Model.FeedbackCount</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</div>

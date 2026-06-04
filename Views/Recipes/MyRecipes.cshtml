@@ -1,0 +1,30 @@
+@model IEnumerable<Recipe>
+@{
+    ViewData["Title"] = "My Recipes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">My Recipes</h1>
+    <a class="btn btn-warning" asp-action="Create">Add Recipe</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead><tr><th>Title</th><th>Access</th><th>Status</th><th>Updated</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var recipe in Model)
+        {
+            <tr>
+                <td>@recipe.Title</td>
+                <td>@(recipe.IsFree ? "Free" : "Members Only")</td>
+                <td>@(recipe.IsApproved ? "Approved" : "Hidden")</td>
+                <td>@((recipe.UpdatedAt ?? recipe.CreatedAt).ToLocalTime().ToString("dd MMM yyyy"))</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@recipe.Id">Edit</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@recipe.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

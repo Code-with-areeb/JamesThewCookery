@@ -1,0 +1,38 @@
+@model FAQFormViewModel
+@{
+    ViewData["Title"] = Model.Id > 0 ? "Edit FAQ" : "Create FAQ";
+}
+
+<div class="row g-4">
+    <aside class="col-lg-3"><partial name="_AdminNav" /></aside>
+    <section class="col-lg-7">
+        <h1 class="h3">@ViewData["Title"]</h1>
+        <form method="post" class="form-panel">
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="Question" class="form-label"></label>
+                <input asp-for="Question" class="form-control" />
+                <span asp-validation-for="Question" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Answer" class="form-label"></label>
+                <textarea asp-for="Answer" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Answer" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DisplayOrder" class="form-label"></label>
+                <input asp-for="DisplayOrder" class="form-control" />
+            </div>
+            <div class="form-check mb-3">
+                <input asp-for="IsActive" class="form-check-input" />
+                <label asp-for="IsActive" class="form-check-label"></label>
+            </div>
+            <button class="btn btn-warning" type="submit">Save</button>
+            <a class="btn btn-outline-secondary" asp-action="FAQs">Cancel</a>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

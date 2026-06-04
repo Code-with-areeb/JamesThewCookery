@@ -1,0 +1,11 @@
+@model TipFormViewModel
+@{
+    ViewData["Title"] = "Add Tip";
+}
+
+<h1 class="h3">Add Tip</h1>
+<partial name="_TipForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

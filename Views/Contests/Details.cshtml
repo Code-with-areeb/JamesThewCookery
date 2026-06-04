@@ -1,0 +1,32 @@
+@model Contest
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<article class="form-panel">
+    <span class="badge text-bg-dark">@Model.Status</span>
+    <h1 class="h3 mt-2">@Model.Title</h1>
+    <p>@Model.Description</p>
+    <p class="text-muted">@Model.StartsAt.ToString("dd MMM yyyy") - @Model.EndsAt.ToString("dd MMM yyyy")</p>
+    @if (!string.IsNullOrWhiteSpace(Model.WinnerName))
+    {
+        <div class="alert alert-success"><strong>Winner:</strong> @Model.WinnerName</div>
+    }
+    @if (Model.Status == ContestStatus.Open && Model.EndsAt >= DateTime.UtcNow)
+    {
+        <a class="btn btn-warning" asp-action="Enter" asp-route-id="@Model.Id">Enter Contest</a>
+    }
+</article>
+
+<h2 class="h4 mt-4">Entries</h2>
+<div class="row g-3">
+@foreach (var entry in Model.Entries.OrderByDescending(item => item.SubmittedAt))
+{
+    <div class="col-md-6">
+        <div class="feature-card">
+            <h3 class="h5">@entry.ParticipantName</h3>
+            <p>@entry.EntryDescription</p>
+        </div>
+    </div>
+}
+</div>

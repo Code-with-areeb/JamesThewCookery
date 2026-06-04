@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/JamesThewCookery.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "database update",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "tool",
+        "run",
+        "dotnet-ef",
+        "database",
+        "update",
+        "--project",
+        "${workspaceFolder}/JamesThewCookery.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

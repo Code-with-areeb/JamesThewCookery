@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Select Subscription";
+}
+
+<h1 class="h3 mb-3">Select Subscription</h1>
+<div class="row g-3">
+    <div class="col-md-6">
+        <form asp-action="Select" method="post" class="feature-card h-100">
+            <input type="hidden" name="plan" value="Monthly" />
+            <h2 class="h4">Monthly</h2>
+            <p class="display-6">$10</p>
+            <p>Access all recipes and tips for one month.</p>
+            <button class="btn btn-warning" type="submit">Activate Monthly</button>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <form asp-action="Select" method="post" class="feature-card h-100">
+            <input type="hidden" name="plan" value="Yearly" />
+            <h2 class="h4">Yearly</h2>
+            <p class="display-6">$100</p>
+            <p>Access all recipes and tips for one year.</p>
+            <button class="btn btn-warning" type="submit">Activate Yearly</button>
+        </form>
+    </div>
+</div>

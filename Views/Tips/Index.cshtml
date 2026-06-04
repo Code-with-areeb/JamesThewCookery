@@ -1,0 +1,46 @@
+@model IEnumerable<Tip>
+@{
+    ViewData["Title"] = "Tips";
+    var search = ViewData["Search"] as string;
+}
+
+<section class="page-shell">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 page-heading">
+    <div>
+        <p class="eyebrow text-accent">Kitchen knowledge</p>
+        <h1>Tips</h1>
+        <p>Browse cooking tips and kitchen techniques from James Thew.</p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn btn-sm btn-outline-dark mt-2" asp-action="MyTips">My Tips</a>
+        }
+    </div>
+    <form method="get" class="search-box">
+        <input name="search" value="@search" class="form-control" placeholder="Search tips" />
+        <button class="btn btn-brand" type="submit">Search</button>
+    </form>
+</div>
+
+<div class="row g-3">
+    @foreach (var tip in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <article class="content-card h-100">
+                <div class="card-image tip-image"></div>
+                <span class="badge access-badge @(tip.IsFree ? "free" : "member")">
+                    @(tip.IsFree ? "Free" : "Members Only")
+                </span>
+                <h2 class="h5 mt-2">@tip.Title</h2>
+                <p>@tip.Content</p>
+                <div class="small text-muted">By @(tip.Author?.FullName ?? "James Thew Cookery")</div>
+                <a class="text-link mt-3 d-inline-block" asp-action="Details" asp-route-id="@tip.Id">View Tip</a>
+            </article>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No tips found.</div>
+}
+</section>

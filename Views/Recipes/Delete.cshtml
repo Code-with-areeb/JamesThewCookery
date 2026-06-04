@@ -1,0 +1,14 @@
+@model Recipe
+@{
+    ViewData["Title"] = "Delete Recipe";
+}
+
+<div class="form-panel col-lg-7">
+    <h1 class="h3">Delete Recipe</h1>
+    <p>Are you sure you want to delete <strong>@Model.Title</strong>?</p>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button class="btn btn-danger" type="submit">Delete</button>
+        <a class="btn btn-outline-secondary" asp-action="MyRecipes">Cancel</a>
+    </form>
+</div>

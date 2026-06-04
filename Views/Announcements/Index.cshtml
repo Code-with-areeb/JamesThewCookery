@@ -1,0 +1,18 @@
+@model IEnumerable<Announcement>
+@{
+    ViewData["Title"] = "Announcements";
+}
+
+<h1 class="h3 mb-3">Announcements</h1>
+<div class="row g-3">
+@foreach (var item in Model)
+{
+    <div class="col-md-6">
+        <article class="feature-card h-100">
+            <h2 class="h5">@item.Title</h2>
+            <p class="text-muted small">@item.PublishedAt.ToLocalTime().ToString("dd MMM yyyy")</p>
+            <p>@item.Message</p>
+        </article>
+    </div>
+}
+</div>

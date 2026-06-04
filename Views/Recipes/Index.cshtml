@@ -1,0 +1,46 @@
+@model IEnumerable<Recipe>
+@{
+    ViewData["Title"] = "Recipes";
+    var search = ViewData["Search"] as string;
+}
+
+<section class="page-shell">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 page-heading">
+    <div>
+        <p class="eyebrow text-accent">Cookery library</p>
+        <h1>Recipes</h1>
+        <p>Free recipes are visible to guests. Members can see the full collection.</p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn btn-sm btn-outline-dark mt-2" asp-action="MyRecipes">My Recipes</a>
+        }
+    </div>
+    <form method="get" class="search-box">
+        <input name="search" value="@search" class="form-control" placeholder="Search recipes" />
+        <button class="btn btn-brand" type="submit">Search</button>
+    </form>
+</div>
+
+<div class="row g-3">
+    @foreach (var recipe in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <article class="content-card h-100">
+                <div class="card-image recipe-image"></div>
+                <span class="badge access-badge @(recipe.IsFree ? "free" : "member")">
+                    @(recipe.IsFree ? "Free" : "Members Only")
+                </span>
+                <h2 class="h5 mt-2">@recipe.Title</h2>
+                <p>@recipe.Description</p>
+                <div class="small text-muted">By @(recipe.Author?.FullName ?? "James Thew Cookery")</div>
+                <a class="text-link mt-3 d-inline-block" asp-action="Details" asp-route-id="@recipe.Id">View Recipe</a>
+            </article>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No recipes found.</div>
+}
+</section>

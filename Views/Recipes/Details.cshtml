@@ -1,0 +1,20 @@
+@model Recipe
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<article class="form-panel">
+    <div class="d-flex justify-content-between align-items-start gap-3">
+        <div>
+            <span class="badge @(Model.IsFree ? "text-bg-success" : "text-bg-warning")">@(Model.IsFree ? "Free" : "Members Only")</span>
+            <h1 class="h3 mt-2">@Model.Title</h1>
+            <p class="text-muted">By @(Model.Author?.FullName ?? "James Thew Cookery")</p>
+        </div>
+        <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+    </div>
+    <p>@Model.Description</p>
+    <h2 class="h5">Ingredients</h2>
+    <p class="preserve-lines">@Model.Ingredients</p>
+    <h2 class="h5">Instructions</h2>
+    <p class="preserve-lines">@Model.Instructions</p>
+</article>

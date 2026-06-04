@@ -1,0 +1,50 @@
+@model ContestFormViewModel
+@{
+    var isEdit = Model.Id > 0;
+    ViewData["Title"] = isEdit ? "Edit Contest" : "Create Contest";
+}
+
+<div class="row g-4">
+    <aside class="col-lg-3"><partial name="_AdminNav" /></aside>
+    <section class="col-lg-7">
+        <h1 class="h3">@ViewData["Title"]</h1>
+        <form method="post" class="form-panel">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="StartsAt" class="form-label"></label>
+                    <input asp-for="StartsAt" type="date" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="EndsAt" class="form-label"></label>
+                    <input asp-for="EndsAt" type="date" class="form-control" />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" asp-items="Html.GetEnumSelectList<ContestStatus>()" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="WinnerName" class="form-label"></label>
+                <input asp-for="WinnerName" class="form-control" />
+            </div>
+            <button class="btn btn-warning" type="submit">Save</button>
+            <a class="btn btn-outline-secondary" asp-action="Contests">Cancel</a>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

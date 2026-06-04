@@ -1,0 +1,428 @@
+:root {
+    --ink: #1d2522;
+    --muted: #66706a;
+    --paper: #fffaf1;
+    --surface: #ffffff;
+    --line: #eadfce;
+    --brand: #e9a126;
+    --brand-strong: #b9562d;
+    --leaf: #245c4b;
+    --smoke: #26322e;
+    --shadow: 0 18px 45px rgba(39, 31, 22, 0.12);
+    --soft-shadow: 0 10px 26px rgba(39, 31, 22, 0.08);
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+    background:
+        linear-gradient(180deg, rgba(255, 250, 241, 0.96), rgba(247, 240, 228, 0.98)),
+        repeating-linear-gradient(90deg, rgba(36, 92, 75, 0.04) 0, rgba(36, 92, 75, 0.04) 1px, transparent 1px, transparent 72px);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.navbar-brand,
+.section-title {
+    font-family: "Playfair Display", Georgia, serif;
+}
+
+a {
+    color: var(--brand-strong);
+}
+
+.app-main {
+    flex: 1 0 auto;
+}
+
+.app-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: rgba(29, 37, 34, 0.94);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(12px);
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 1.15rem;
+}
+
+.brand-symbol {
+    display: inline-grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--brand);
+    font-family: Inter, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.94rem;
+    font-weight: 600;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    color: #ffffff;
+}
+
+.btn {
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.btn-brand {
+    color: #21150a;
+    background: var(--brand);
+    border-color: var(--brand);
+    box-shadow: 0 10px 18px rgba(233, 161, 38, 0.24);
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+    color: #21150a;
+    background: #f2b341;
+    border-color: #f2b341;
+}
+
+.btn-ghost-light {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.64);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-ghost-light:hover,
+.btn-ghost-light:focus {
+    color: var(--ink);
+    background: #fff;
+}
+
+.hero-section {
+    position: relative;
+    min-height: clamp(520px, 72vh, 720px);
+    display: flex;
+    align-items: end;
+    margin-bottom: 4rem;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(18, 23, 21, 0.88), rgba(18, 23, 21, 0.52), rgba(18, 23, 21, 0.16)),
+        url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1800&q=85") center / cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 52%, rgba(255, 250, 241, 0.98) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+    color: #fff;
+}
+
+.hero-content h1 {
+    max-width: 820px;
+    margin: 0 0 1rem;
+    font-size: clamp(3rem, 7vw, 6.6rem);
+    line-height: 0.95;
+}
+
+.hero-content .lead {
+    max-width: 690px;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+}
+
+.eyebrow {
+    margin-bottom: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--brand);
+}
+
+.text-accent {
+    color: var(--brand-strong);
+}
+
+.page-shell,
+.about-band {
+    padding: 3rem 0;
+}
+
+.page-shell {
+    width: min(1140px, calc(100% - 2rem));
+    margin: 0 auto;
+}
+
+.about-band {
+    margin-top: -2rem;
+    margin-bottom: 2rem;
+}
+
+.about-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.section-heading {
+    max-width: 760px;
+    margin-bottom: 1.5rem;
+}
+
+.section-title,
+.page-heading h1 {
+    margin-bottom: 0.65rem;
+    color: var(--ink);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.04;
+}
+
+.section-copy,
+.page-heading p {
+    color: var(--muted);
+    font-size: 1.04rem;
+}
+
+.cookery-panel,
+.feature-card,
+.form-panel,
+.content-card,
+.metric-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--soft-shadow);
+}
+
+.feature-card,
+.form-panel,
+.content-card,
+.metric-card {
+    padding: 1.35rem;
+}
+
+.feature-card-lift,
+.content-card,
+.metric-card {
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.feature-card-lift:hover,
+.content-card:hover,
+.metric-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(185, 86, 45, 0.38);
+    box-shadow: var(--shadow);
+}
+
+.feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--leaf);
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.content-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-image {
+    height: 140px;
+    margin: -1.35rem -1.35rem 1.1rem;
+    background-size: cover;
+    background-position: center;
+}
+
+.recipe-image {
+    background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.0), rgba(0, 0, 0, 0.25)),
+        url("https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80");
+}
+
+.tip-image {
+    background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.0), rgba(0, 0, 0, 0.22)),
+        url("https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=80");
+}
+
+.access-badge {
+    border-radius: 999px;
+    padding: 0.45rem 0.7rem;
+}
+
+.access-badge.free {
+    color: #f9fffb;
+    background: var(--leaf);
+}
+
+.access-badge.member {
+    color: #2a1904;
+    background: var(--brand);
+}
+
+.text-link {
+    color: var(--brand-strong);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.text-link:hover {
+    color: var(--leaf);
+    text-decoration: underline;
+}
+
+.search-box {
+    display: flex;
+    gap: 0.65rem;
+    min-width: min(100%, 360px);
+}
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border-color: #ded1bd;
+    padding: 0.72rem 0.85rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 0.2rem rgba(233, 161, 38, 0.22);
+}
+
+.table {
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: var(--soft-shadow);
+}
+
+.table thead th {
+    color: #fff;
+    background: var(--smoke);
+    border-bottom: 0;
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.9rem 1rem;
+}
+
+.admin-sidebar {
+    position: sticky;
+    top: 86px;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    box-shadow: var(--soft-shadow);
+}
+
+.admin-sidebar .list-group-item {
+    border-color: var(--line);
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.admin-sidebar .list-group-item:hover {
+    color: #fff;
+    background: var(--leaf);
+}
+
+.admin-sidebar .active {
+    background-color: var(--smoke);
+    border-color: var(--smoke);
+}
+
+.metric-card {
+    min-height: 150px;
+    border-left: 5px solid var(--brand);
+}
+
+.metric-card .display-6 {
+    margin-bottom: 0;
+    color: var(--leaf);
+    font-weight: 800;
+}
+
+.site-footer {
+    padding: 1.4rem 0;
+    background: var(--smoke);
+}
+
+.footer-brand {
+    color: #fff;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.preserve-lines {
+    white-space: pre-line;
+}
+
+@media (max-width: 991.98px) {
+    .hero-content {
+        padding-top: 6rem;
+        padding-bottom: 5rem;
+    }
+
+    .navbar-nav {
+        padding-top: 0.75rem;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-section {
+        min-height: 560px;
+    }
+
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .page-shell,
+    .about-band {
+        padding: 2rem 0;
+    }
+}

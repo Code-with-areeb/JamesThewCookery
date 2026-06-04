@@ -1,0 +1,24 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<h1 class="h3 mb-3">My Profile</h1>
+<div class="form-panel">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Full name</dt>
+        <dd class="col-sm-9">@Model.FullName</dd>
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">@Model.Email</dd>
+        <dt class="col-sm-3">Address</dt>
+        <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Address) ? "Not provided" : Model.Address)</dd>
+        <dt class="col-sm-3">Member since</dt>
+        <dd class="col-sm-9">@Model.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</dd>
+    </dl>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        <a class="btn btn-warning" asp-action="Edit">Edit Profile</a>
+        <a class="btn btn-outline-dark" asp-controller="Recipes" asp-action="MyRecipes">My Recipes</a>
+        <a class="btn btn-outline-dark" asp-controller="Tips" asp-action="MyTips">My Tips</a>
+        <a class="btn btn-outline-dark" asp-controller="Subscriptions" asp-action="Index">Subscription</a>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+@model IEnumerable<Recipe>
+@{
+    ViewData["Title"] = "Manage Recipes";
+}
+
+<div class="row g-4">
+    <aside class="col-lg-3"><partial name="_AdminNav" /></aside>
+    <section class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0">Manage Recipes</h1>
+            <a class="btn btn-warning" asp-controller="Recipes" asp-action="Create">New Recipe</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead><tr><th>Title</th><th>Author</th><th>Access</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                @foreach (var recipe in Model)
+                {
+                    <tr>
+                        <td>@recipe.Title</td>
+                        <td>@(recipe.Author?.FullName ?? "Unknown")</td>
+                        <td>@(recipe.IsFree ? "Free" : "Members Only")</td>
+                        <td>@(recipe.IsApproved ? "Approved" : "Hidden")</td>
+                        <td class="text-end">
+                            <div class="d-flex flex-wrap gap-1 justify-content-end">
+                                <a class="btn btn-sm btn-outline-primary" asp-controller="Recipes" asp-action="Edit" asp-route-id="@recipe.Id">Edit</a>
+                                <a class="btn btn-sm btn-outline-danger" asp-controller="Recipes" asp-action="Delete" asp-route-id="@recipe.Id">Delete</a>
+                                <form asp-action="ToggleRecipeFree" method="post">
+                                    <input type="hidden" name="id" value="@recipe.Id" />
+                                    <button class="btn btn-sm btn-outline-dark" type="submit">Toggle Free</button>
+                                </form>
+                                <form asp-action="ToggleRecipeApproval" method="post">
+                                    <input type="hidden" name="id" value="@recipe.Id" />
+                                    <button class="btn btn-sm btn-outline-secondary" type="submit">Toggle Approval</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>

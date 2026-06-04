@@ -1,0 +1,22 @@
+@model IEnumerable<FAQ>
+@{
+    ViewData["Title"] = "FAQ";
+}
+
+<h1 class="h3 mb-3">Frequently Asked Questions</h1>
+<div class="accordion" id="faqAccordion">
+@foreach (var item in Model)
+{
+    var id = $"faq{item.Id}";
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#@id">
+                @item.Question
+            </button>
+        </h2>
+        <div id="@id" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">@item.Answer</div>
+        </div>
+    </div>
+}
+</div>

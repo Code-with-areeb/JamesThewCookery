@@ -1,0 +1,11 @@
+@model RecipeFormViewModel
+@{
+    ViewData["Title"] = "Add Recipe";
+}
+
+<h1 class="h3">Add Recipe</h1>
+<partial name="_RecipeForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

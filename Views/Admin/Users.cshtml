@@ -1,0 +1,35 @@
+@model IEnumerable<ApplicationUser>
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<div class="row g-4">
+    <aside class="col-lg-3"><partial name="_AdminNav" /></aside>
+    <section class="col-lg-9">
+        <h1 class="h3">Manage Users</h1>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr><th>Name</th><th>Email</th><th>Joined</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.FullName</td>
+                        <td>@user.Email</td>
+                        <td>@user.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</td>
+                        <td><span class="badge @(user.IsActive ? "text-bg-success" : "text-bg-secondary")">@(user.IsActive ? "Active" : "Disabled")</span></td>
+                        <td class="text-end">
+                            <form asp-action="ToggleUserStatus" method="post">
+                                <input type="hidden" name="id" value="@user.Id" />
+                                <button class="btn btn-sm btn-outline-dark" type="submit">Toggle Status</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
