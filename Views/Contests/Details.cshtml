@@ -3,30 +3,57 @@
     ViewData["Title"] = Model.Title;
 }
 
-<article class="form-panel">
-    <span class="badge text-bg-dark">@Model.Status</span>
-    <h1 class="h3 mt-2">@Model.Title</h1>
-    <p>@Model.Description</p>
-    <p class="text-muted">@Model.StartsAt.ToString("dd MMM yyyy") - @Model.EndsAt.ToString("dd MMM yyyy")</p>
-    @if (!string.IsNullOrWhiteSpace(Model.WinnerName))
-    {
-        <div class="alert alert-success"><strong>Winner:</strong> @Model.WinnerName</div>
-    }
-    @if (Model.Status == ContestStatus.Open && Model.EndsAt >= DateTime.UtcNow)
-    {
-        <a class="btn btn-warning" asp-action="Enter" asp-route-id="@Model.Id">Enter Contest</a>
-    }
-</article>
-
-<h2 class="h4 mt-4">Entries</h2>
-<div class="row g-3">
-@foreach (var entry in Model.Entries.OrderByDescending(item => item.SubmittedAt))
-{
-    <div class="col-md-6">
-        <div class="feature-card">
-            <h3 class="h5">@entry.ParticipantName</h3>
-            <p>@entry.EntryDescription</p>
+<section class="app-page">
+    <div class="page-hero" data-aos="fade-up">
+        <div>
+            <p class="eyebrow">Contest details</p>
+            <h1>@Model.Title</h1>
+            <p>@Model.Description</p>
+        </div>
+        <div class="page-hero-actions">
+            @if (Model.Status == ContestStatus.Open && Model.EndsAt >= DateTime.UtcNow)
+            {
+                <a class="btn btn-brand" asp-action="Enter" asp-route-id="@Model.Id"><i class="fa-solid fa-paper-plane me-2"></i>Enter Contest</a>
+            }
+            <a class="btn btn-ghost-light" asp-action="Index">All Contests</a>
         </div>
     </div>
-}
-</div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="admin-content-card h-100" data-aos="fade-right">
+                <span class="mini-badge @(Model.Status == ContestStatus.Open ? "free" : "member")">@Model.Status</span>
+                <h2 class="h4 mt-3">Timeline</h2>
+                <p class="mb-1"><strong>Starts:</strong> @Model.StartsAt.ToLocalTime().ToString("dd MMM yyyy")</p>
+                <p><strong>Ends:</strong> @Model.EndsAt.ToLocalTime().ToString("dd MMM yyyy")</p>
+                @if (!string.IsNullOrWhiteSpace(Model.WinnerName))
+                {
+                    <div class="winner-ribbon"><i class="fa-solid fa-crown"></i> Winner: @Model.WinnerName</div>
+                }
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="admin-content-card" data-aos="fade-left">
+                <div class="admin-panel-header">
+                    <div>
+                        <p class="eyebrow text-accent">Submissions</p>
+                        <h2>Contest Entries</h2>
+                    </div>
+                    <span class="admin-chip">@Model.Entries.Count entries</span>
+                </div>
+                <div class="row g-3">
+                    @foreach (var entry in Model.Entries.OrderByDescending(item => item.SubmittedAt))
+                    {
+                        <div class="col-md-6">
+                            <article class="feature-card h-100">
+                                <h3 class="h5">@entry.ParticipantName</h3>
+                                <p class="small text-muted">@entry.SubmittedAt.ToLocalTime().ToString("dd MMM yyyy")</p>
+                                <p>@entry.EntryDescription</p>
+                            </article>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

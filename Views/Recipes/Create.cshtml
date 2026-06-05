@@ -3,8 +3,16 @@
     ViewData["Title"] = "Add Recipe";
 }
 
-<h1 class="h3">Add Recipe</h1>
-<partial name="_RecipeForm" model="Model" />
+<section class="app-page">
+    <div class="page-hero" data-aos="fade-up">
+        <div>
+            <p class="eyebrow">Member workspace</p>
+            <h1>Add Recipe</h1>
+            <p>Create a polished recipe with description, image, ingredients, cooking steps, and access settings.</p>
+        </div>
+    </div>
+    <partial name="_RecipeForm" model="Model" />
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

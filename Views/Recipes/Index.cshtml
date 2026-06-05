@@ -4,43 +4,52 @@
     var search = ViewData["Search"] as string;
 }
 
-<section class="page-shell">
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 page-heading">
-    <div>
-        <p class="eyebrow text-accent">Cookery library</p>
-        <h1>Recipes</h1>
-        <p>Free recipes are visible to guests. Members can see the full collection.</p>
-        @if (User.Identity?.IsAuthenticated == true)
-        {
-            <a class="btn btn-sm btn-outline-dark mt-2" asp-action="MyRecipes">My Recipes</a>
-        }
+<section class="app-page">
+    <div class="page-hero" data-aos="fade-up">
+        <div>
+            <p class="eyebrow">Cookery library</p>
+            <h1>Recipes</h1>
+            <p>Free recipes are visible to guests. Members can unlock the full James Thew recipe collection.</p>
+        </div>
+        <div class="page-hero-actions">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="btn btn-brand" asp-action="MyRecipes"><i class="fa-solid fa-folder-open me-2"></i>My Recipes</a>
+            }
+            <a class="btn btn-ghost-light" asp-controller="Subscriptions" asp-action="Select">Membership</a>
+        </div>
     </div>
-    <form method="get" class="search-box">
-        <input name="search" value="@search" class="form-control" placeholder="Search recipes" />
-        <button class="btn btn-brand" type="submit">Search</button>
-    </form>
-</div>
 
-<div class="row g-3">
-    @foreach (var recipe in Model)
+    <form method="get" class="search-box mb-4" data-aos="fade-up">
+        <input name="search" value="@search" class="form-control" placeholder="Search by recipe name or description" />
+        <button class="btn btn-brand" type="submit"><i class="fa-solid fa-magnifying-glass me-2"></i>Search</button>
+    </form>
+
+    @if (!Model.Any())
     {
-        <div class="col-md-6 col-lg-4">
-            <article class="content-card h-100">
-                <div class="card-image recipe-image"></div>
-                <span class="badge access-badge @(recipe.IsFree ? "free" : "member")">
-                    @(recipe.IsFree ? "Free" : "Members Only")
-                </span>
-                <h2 class="h5 mt-2">@recipe.Title</h2>
-                <p>@recipe.Description</p>
-                <div class="small text-muted">By @(recipe.Author?.FullName ?? "James Thew Cookery")</div>
-                <a class="text-link mt-3 d-inline-block" asp-action="Details" asp-route-id="@recipe.Id">View Recipe</a>
-            </article>
+        <div class="empty-state"><i class="fa-solid fa-bowl-food"></i>No recipes found.</div>
+    }
+    else
+    {
+        <div class="resource-grid">
+            @foreach (var recipe in Model)
+            {
+                var imageUrl = recipe.ImageUrl ?? "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1000&q=85";
+                <article class="resource-card" data-aos="fade-up">
+                    <div class="resource-image" style="background-image: url('@imageUrl');">
+                        <span class="badge access-badge @(recipe.IsFree ? "free" : "member")">@(recipe.IsFree ? "Free" : "Members Only")</span>
+                    </div>
+                    <div class="resource-body">
+                        <div class="card-meta">
+                            <span><i class="fa-regular fa-user"></i> @(recipe.Author?.FullName ?? "James Thew")</span>
+                            <span><i class="fa-regular fa-calendar"></i> @recipe.CreatedAt.ToLocalTime().ToString("dd MMM")</span>
+                        </div>
+                        <h2>@recipe.Title</h2>
+                        <p>@recipe.Description</p>
+                        <a class="text-link" asp-action="Details" asp-route-id="@recipe.Id">View recipe</a>
+                    </div>
+                </article>
+            }
         </div>
     }
-</div>
-
-@if (!Model.Any())
-{
-    <div class="alert alert-info">No recipes found.</div>
-}
 </section>

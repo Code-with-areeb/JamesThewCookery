@@ -3,23 +3,32 @@
     ViewData["Title"] = "My Subscription";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">My Subscription</h1>
-    <a class="btn btn-warning" asp-action="Select">Choose Plan</a>
-</div>
-
-<table class="table table-striped align-middle">
-    <thead><tr><th>Plan</th><th>Price</th><th>Started</th><th>Expires</th><th>Status</th></tr></thead>
-    <tbody>
-    @foreach (var subscription in Model)
-    {
-        <tr>
-            <td>@subscription.Plan</td>
-            <td>@subscription.Price.ToString("C")</td>
-            <td>@subscription.StartedAt.ToLocalTime().ToString("dd MMM yyyy")</td>
-            <td>@subscription.ExpiresAt.ToLocalTime().ToString("dd MMM yyyy")</td>
-            <td><span class="badge @(subscription.IsActive ? "text-bg-success" : "text-bg-secondary")">@(subscription.IsActive ? "Active" : "Inactive")</span></td>
-        </tr>
-    }
-    </tbody>
-</table>
+<section class="app-page">
+    <div class="page-hero" data-aos="fade-up">
+        <div>
+            <p class="eyebrow">Membership billing</p>
+            <h1>My Subscription</h1>
+            <p>Review active and historical plans for your account.</p>
+        </div>
+        <div class="page-hero-actions">
+            <a class="btn btn-brand" asp-action="Select">Choose Plan</a>
+        </div>
+    </div>
+    <div class="admin-content-card table-responsive" data-aos="fade-up">
+        <table class="table table-striped align-middle mb-0">
+            <thead><tr><th>Plan</th><th>Price</th><th>Started</th><th>Expires</th><th>Status</th></tr></thead>
+            <tbody>
+            @foreach (var subscription in Model)
+            {
+                <tr>
+                    <td><strong>@subscription.Plan</strong></td>
+                    <td>@subscription.Price.ToString("C")</td>
+                    <td>@subscription.StartedAt.ToLocalTime().ToString("dd MMM yyyy")</td>
+                    <td>@subscription.ExpiresAt.ToLocalTime().ToString("dd MMM yyyy")</td>
+                    <td><span class="admin-status @(subscription.IsActive ? "ok" : "muted")">@(subscription.IsActive ? "Active" : "Inactive")</span></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

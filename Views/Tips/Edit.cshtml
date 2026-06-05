@@ -3,8 +3,16 @@
     ViewData["Title"] = "Edit Tip";
 }
 
-<h1 class="h3">Edit Tip</h1>
-<partial name="_TipForm" model="Model" />
+<section class="app-page">
+    <div class="page-hero" data-aos="fade-up">
+        <div>
+            <p class="eyebrow">Content editor</p>
+            <h1>Edit Tip</h1>
+            <p>Update the tip content and access settings.</p>
+        </div>
+    </div>
+    <partial name="_TipForm" model="Model" />
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

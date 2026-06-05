@@ -3,20 +3,31 @@
     ViewData["Title"] = "FAQ";
 }
 
-<h1 class="h3 mb-3">Frequently Asked Questions</h1>
-<div class="accordion" id="faqAccordion">
-@foreach (var item in Model)
-{
-    var id = $"faq{item.Id}";
-    <div class="accordion-item">
-        <h2 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#@id">
-                @item.Question
-            </button>
-        </h2>
-        <div id="@id" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-            <div class="accordion-body">@item.Answer</div>
+<section class="app-page">
+    <div class="page-hero" data-aos="fade-up">
+        <div>
+            <p class="eyebrow">Help center</p>
+            <h1>Frequently Asked Questions</h1>
+            <p>Understand guest access, subscriptions, roles, contests, admin controls, and database-driven content.</p>
+        </div>
+        <div class="page-hero-actions">
+            <a class="btn btn-brand" asp-controller="Feedback" asp-action="Create">Ask via feedback</a>
         </div>
     </div>
-}
-</div>
+    <div class="accordion premium-accordion" id="faqAccordion" data-aos="fade-up">
+        @foreach (var item in Model)
+        {
+            var id = $"faq{item.Id}";
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#@id">
+                        @item.Question
+                    </button>
+                </h2>
+                <div id="@id" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">@item.Answer</div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

@@ -2,24 +2,28 @@
     ViewData["Title"] = "Select Subscription";
 }
 
-<h1 class="h3 mb-3">Select Subscription</h1>
-<div class="row g-3">
-    <div class="col-md-6">
-        <form asp-action="Select" method="post" class="feature-card h-100">
+<section class="app-page">
+    <div class="page-hero" data-aos="fade-up">
+        <div>
+            <p class="eyebrow">Membership plans</p>
+            <h1>Select Subscription</h1>
+            <p>Activate a monthly or yearly plan to unlock all premium recipes and member-only tips.</p>
+        </div>
+    </div>
+    <div class="pricing-page-grid">
+        <form asp-action="Select" method="post" class="pricing-card-premium" data-aos="fade-right">
             <input type="hidden" name="plan" value="Monthly" />
-            <h2 class="h4">Monthly</h2>
-            <p class="display-6">$10</p>
-            <p>Access all recipes and tips for one month.</p>
-            <button class="btn btn-warning" type="submit">Activate Monthly</button>
+            <span class="mini-badge free">Monthly</span>
+            <strong>$10</strong>
+            <p>Access all recipes and tips for one month. Ideal for quick demo flows and short learning sprints.</p>
+            <button class="btn btn-brand" type="submit">Activate Monthly</button>
         </form>
-    </div>
-    <div class="col-md-6">
-        <form asp-action="Select" method="post" class="feature-card h-100">
+        <form asp-action="Select" method="post" class="pricing-card-premium featured" data-aos="fade-left">
             <input type="hidden" name="plan" value="Yearly" />
-            <h2 class="h4">Yearly</h2>
-            <p class="display-6">$100</p>
-            <p>Access all recipes and tips for one year.</p>
-            <button class="btn btn-warning" type="submit">Activate Yearly</button>
+            <span class="mini-badge member">Best Value</span>
+            <strong>$100</strong>
+            <p>Access the full cookery library for one year with stronger value and premium member positioning.</p>
+            <button class="btn btn-brand" type="submit">Activate Yearly</button>
         </form>
     </div>
-</div>
+</section>

@@ -3,28 +3,37 @@
     ViewData["Title"] = "My Recipes";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">My Recipes</h1>
-    <a class="btn btn-warning" asp-action="Create">Add Recipe</a>
-</div>
+<section class="app-page">
+    <div class="page-hero" data-aos="fade-up">
+        <div>
+            <p class="eyebrow">Member workspace</p>
+            <h1>My Recipes</h1>
+            <p>Create, edit, and manage the recipes attached to your account.</p>
+        </div>
+        <div class="page-hero-actions">
+            <a class="btn btn-brand" asp-action="Create"><i class="fa-solid fa-plus me-2"></i>Add Recipe</a>
+            <a class="btn btn-ghost-light" asp-action="Index">All Recipes</a>
+        </div>
+    </div>
 
-<div class="table-responsive">
-    <table class="table table-striped align-middle">
-        <thead><tr><th>Title</th><th>Access</th><th>Status</th><th>Updated</th><th></th></tr></thead>
-        <tbody>
-        @foreach (var recipe in Model)
-        {
-            <tr>
-                <td>@recipe.Title</td>
-                <td>@(recipe.IsFree ? "Free" : "Members Only")</td>
-                <td>@(recipe.IsApproved ? "Approved" : "Hidden")</td>
-                <td>@((recipe.UpdatedAt ?? recipe.CreatedAt).ToLocalTime().ToString("dd MMM yyyy"))</td>
-                <td class="text-end">
-                    <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@recipe.Id">Edit</a>
-                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@recipe.Id">Delete</a>
-                </td>
-            </tr>
-        }
-        </tbody>
-    </table>
-</div>
+    <div class="admin-content-card table-responsive" data-aos="fade-up">
+        <table class="table table-striped align-middle mb-0">
+            <thead><tr><th>Title</th><th>Access</th><th>Status</th><th>Updated</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var recipe in Model)
+            {
+                <tr>
+                    <td><strong>@recipe.Title</strong></td>
+                    <td><span class="mini-badge @(recipe.IsFree ? "free" : "member")">@(recipe.IsFree ? "Free" : "Member")</span></td>
+                    <td><span class="admin-status @(recipe.IsApproved ? "ok" : "muted")">@(recipe.IsApproved ? "Approved" : "Hidden")</span></td>
+                    <td>@((recipe.UpdatedAt ?? recipe.CreatedAt).ToLocalTime().ToString("dd MMM yyyy"))</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@recipe.Id">Edit</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@recipe.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

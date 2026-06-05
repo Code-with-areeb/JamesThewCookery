@@ -1,24 +1,39 @@
 @model ProfileViewModel
 @{
     ViewData["Title"] = "Profile";
+    var initial = string.IsNullOrWhiteSpace(Model.FullName) ? "U" : Model.FullName.Substring(0, 1).ToUpperInvariant();
 }
 
-<h1 class="h3 mb-3">My Profile</h1>
-<div class="form-panel">
-    <dl class="row mb-0">
-        <dt class="col-sm-3">Full name</dt>
-        <dd class="col-sm-9">@Model.FullName</dd>
-        <dt class="col-sm-3">Email</dt>
-        <dd class="col-sm-9">@Model.Email</dd>
-        <dt class="col-sm-3">Address</dt>
-        <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Address) ? "Not provided" : Model.Address)</dd>
-        <dt class="col-sm-3">Member since</dt>
-        <dd class="col-sm-9">@Model.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</dd>
-    </dl>
-    <div class="d-flex flex-wrap gap-2 mt-3">
-        <a class="btn btn-warning" asp-action="Edit">Edit Profile</a>
-        <a class="btn btn-outline-dark" asp-controller="Recipes" asp-action="MyRecipes">My Recipes</a>
-        <a class="btn btn-outline-dark" asp-controller="Tips" asp-action="MyTips">My Tips</a>
-        <a class="btn btn-outline-dark" asp-controller="Subscriptions" asp-action="Index">Subscription</a>
+<section class="app-page">
+    <div class="page-hero" data-aos="fade-up">
+        <div>
+            <p class="eyebrow">Member profile</p>
+            <h1>My Profile</h1>
+            <p>Manage your account details and jump into your member tools.</p>
+        </div>
+        <div class="page-hero-actions">
+            <a class="btn btn-brand" asp-action="Edit"><i class="fa-solid fa-user-pen me-2"></i>Edit Profile</a>
+        </div>
     </div>
-</div>
+    <div class="profile-grid">
+        <div class="profile-card" data-aos="fade-right">
+            <div class="profile-avatar-large">@initial</div>
+            <h2 class="h3">@Model.FullName</h2>
+            <p class="text-muted">@Model.Email</p>
+            <span class="mini-badge free">Member</span>
+        </div>
+        <div class="profile-panel" data-aos="fade-left">
+            <div class="profile-facts">
+                <div><strong>Full name</strong><span>@Model.FullName</span></div>
+                <div><strong>Email</strong><span>@Model.Email</span></div>
+                <div><strong>Address</strong><span>@(string.IsNullOrWhiteSpace(Model.Address) ? "Not provided" : Model.Address)</span></div>
+                <div><strong>Member since</strong><span>@Model.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</span></div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <a class="btn btn-outline-dark" asp-controller="Recipes" asp-action="MyRecipes">My Recipes</a>
+                <a class="btn btn-outline-dark" asp-controller="Tips" asp-action="MyTips">My Tips</a>
+                <a class="btn btn-outline-dark" asp-controller="Subscriptions" asp-action="Index">Subscription</a>
+            </div>
+        </div>
+    </div>
+</section>

@@ -2,7 +2,16 @@
     ViewData["Title"] = "Access Denied";
 }
 
-<div class="alert alert-warning">
-    <h1 class="h4">Access denied</h1>
-    <p class="mb-0">Your account does not have permission to view this page.</p>
-</div>
+<section class="app-page">
+    <div class="page-hero" data-aos="fade-up">
+        <div>
+            <p class="eyebrow">Protected area</p>
+            <h1>Access denied.</h1>
+            <p>Your current account does not have permission to view this page. Login with the correct role or return to the public cookery pages.</p>
+        </div>
+        <div class="page-hero-actions">
+            <a class="btn btn-brand" asp-controller="Account" asp-action="Login">Login</a>
+            <a class="btn btn-ghost-light" asp-controller="Home" asp-action="Index">Go home</a>
+        </div>
+    </div>
+</section>

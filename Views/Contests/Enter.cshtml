@@ -3,31 +3,35 @@
     ViewData["Title"] = "Enter Contest";
 }
 
-<div class="row justify-content-center">
-    <div class="col-lg-7">
-        <h1 class="h3">Enter @Model.ContestTitle</h1>
-        <form asp-action="Enter" method="post" class="form-panel">
-            <input type="hidden" asp-for="ContestId" />
-            <input type="hidden" asp-for="ContestTitle" />
-            <div class="mb-3">
-                <label asp-for="ParticipantName" class="form-label"></label>
-                <input asp-for="ParticipantName" class="form-control" />
-                <span asp-validation-for="ParticipantName" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <label asp-for="ParticipantEmail" class="form-label"></label>
-                <input asp-for="ParticipantEmail" class="form-control" />
-                <span asp-validation-for="ParticipantEmail" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <label asp-for="EntryDescription" class="form-label"></label>
-                <textarea asp-for="EntryDescription" class="form-control" rows="5"></textarea>
-                <span asp-validation-for="EntryDescription" class="text-danger"></span>
-            </div>
-            <button class="btn btn-warning" type="submit">Submit Entry</button>
-        </form>
+<section class="app-page">
+    <div class="page-hero" data-aos="fade-up">
+        <div>
+            <p class="eyebrow">Contest submission</p>
+            <h1>Enter @Model.ContestTitle</h1>
+            <p>Submit your dish idea with clear details so James Thew can review your entry.</p>
+        </div>
     </div>
-</div>
+    <form asp-action="Enter" method="post" class="admin-content-card col-lg-8" data-aos="fade-up">
+        <input type="hidden" asp-for="ContestId" />
+        <input type="hidden" asp-for="ContestTitle" />
+        <div class="form-floating mb-3">
+            <input asp-for="ParticipantName" class="form-control" placeholder="Participant name" />
+            <label asp-for="ParticipantName"></label>
+            <span asp-validation-for="ParticipantName" class="text-danger"></span>
+        </div>
+        <div class="form-floating mb-3">
+            <input asp-for="ParticipantEmail" class="form-control" placeholder="Email" />
+            <label asp-for="ParticipantEmail"></label>
+            <span asp-validation-for="ParticipantEmail" class="text-danger"></span>
+        </div>
+        <div class="form-floating mb-3">
+            <textarea asp-for="EntryDescription" class="form-control" placeholder="Entry description" style="height: 180px"></textarea>
+            <label asp-for="EntryDescription"></label>
+            <span asp-validation-for="EntryDescription" class="text-danger"></span>
+        </div>
+        <button class="btn btn-brand" type="submit"><i class="fa-solid fa-paper-plane me-2"></i>Submit Entry</button>
+    </form>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

@@ -3,22 +3,39 @@
     ViewData["Title"] = "Contests";
 }
 
-<h1 class="h3 mb-3">Cooking Contests</h1>
-<div class="row g-3">
-@foreach (var contest in Model)
-{
-    <div class="col-md-6">
-        <article class="feature-card h-100">
-            <span class="badge text-bg-dark">@contest.Status</span>
-            <h2 class="h5 mt-2">@contest.Title</h2>
-            <p>@contest.Description</p>
-            <p class="small text-muted">@contest.StartsAt.ToString("dd MMM yyyy") - @contest.EndsAt.ToString("dd MMM yyyy")</p>
-            @if (!string.IsNullOrWhiteSpace(contest.WinnerName))
-            {
-                <p><strong>Winner:</strong> @contest.WinnerName</p>
-            }
-            <a class="btn btn-sm btn-outline-dark" asp-action="Details" asp-route-id="@contest.Id">View Contest</a>
-        </article>
+<section class="app-page">
+    <div class="page-hero" data-aos="fade-up">
+        <div>
+            <p class="eyebrow">Community kitchen</p>
+            <h1>Cooking Contests</h1>
+            <p>Submit dishes, review active challenges, and follow winner announcements from James Thew.</p>
+        </div>
+        <div class="page-hero-actions">
+            <a class="btn btn-brand" asp-controller="Feedback" asp-action="Create">Send Feedback</a>
+        </div>
     </div>
-}
-</div>
+
+    <div class="resource-grid">
+        @foreach (var contest in Model)
+        {
+            var daysLeft = Math.Max(0, (contest.EndsAt.Date - DateTime.UtcNow.Date).Days);
+            <article class="contest-card h-100" data-aos="fade-up">
+                <div class="contest-topline">
+                    <span class="mini-badge @(contest.Status == ContestStatus.Open ? "free" : "member")">@contest.Status</span>
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2 class="h4 mt-3">@contest.Title</h2>
+                <p>@contest.Description</p>
+                <div class="contest-stats">
+                    <div><strong>@contest.Entries.Count</strong><span>Entries</span></div>
+                    <div><strong>@daysLeft</strong><span>Days left</span></div>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(contest.WinnerName))
+                {
+                    <div class="winner-ribbon"><i class="fa-solid fa-crown"></i> Winner: @contest.WinnerName</div>
+                }
+                <a class="btn btn-outline-dark mt-3" asp-action="Details" asp-route-id="@contest.Id">View Contest</a>
+            </article>
+        }
+    </div>
+</section>

@@ -3,16 +3,23 @@
     ViewData["Title"] = "Announcements";
 }
 
-<h1 class="h3 mb-3">Announcements</h1>
-<div class="row g-3">
-@foreach (var item in Model)
-{
-    <div class="col-md-6">
-        <article class="feature-card h-100">
-            <h2 class="h5">@item.Title</h2>
-            <p class="text-muted small">@item.PublishedAt.ToLocalTime().ToString("dd MMM yyyy")</p>
-            <p>@item.Message</p>
-        </article>
+<section class="app-page">
+    <div class="page-hero" data-aos="fade-up">
+        <div>
+            <p class="eyebrow">James Thew updates</p>
+            <h1>Announcements</h1>
+            <p>Latest platform news, contest updates, member collection releases, and cooking notices.</p>
+        </div>
     </div>
-}
-</div>
+    <div class="resource-grid">
+        @foreach (var item in Model)
+        {
+            <article class="admin-content-card h-100" data-aos="fade-up">
+                <span class="mini-badge free"><i class="fa-solid fa-bullhorn me-1"></i>Update</span>
+                <h2 class="h4 mt-3">@item.Title</h2>
+                <p class="small text-muted">@item.PublishedAt.ToLocalTime().ToString("dd MMM yyyy")</p>
+                <p>@item.Message</p>
+            </article>
+        }
+    </div>
+</section>

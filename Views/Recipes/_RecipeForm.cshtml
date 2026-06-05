@@ -1,43 +1,45 @@
 @model RecipeFormViewModel
 
-<form method="post" class="form-panel col-lg-8">
+<form method="post" class="admin-content-card col-xl-8 col-lg-10">
     <input type="hidden" asp-for="Id" />
     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-    <div class="mb-3">
-        <label asp-for="Title" class="form-label"></label>
-        <input asp-for="Title" class="form-control" />
+    <div class="form-floating mb-3">
+        <input asp-for="Title" class="form-control" placeholder="Recipe title" />
+        <label asp-for="Title"></label>
         <span asp-validation-for="Title" class="text-danger"></span>
     </div>
-    <div class="mb-3">
-        <label asp-for="Description" class="form-label"></label>
-        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    <div class="form-floating mb-3">
+        <textarea asp-for="Description" class="form-control" placeholder="Short recipe description" style="height: 110px"></textarea>
+        <label asp-for="Description"></label>
         <span asp-validation-for="Description" class="text-danger"></span>
     </div>
-    <div class="mb-3">
-        <label asp-for="Ingredients" class="form-label"></label>
-        <textarea asp-for="Ingredients" class="form-control" rows="5"></textarea>
+    <div class="form-floating mb-3">
+        <textarea asp-for="Ingredients" class="form-control" placeholder="Ingredients" style="height: 170px"></textarea>
+        <label asp-for="Ingredients"></label>
         <span asp-validation-for="Ingredients" class="text-danger"></span>
     </div>
-    <div class="mb-3">
-        <label asp-for="Instructions" class="form-label"></label>
-        <textarea asp-for="Instructions" class="form-control" rows="6"></textarea>
+    <div class="form-floating mb-3">
+        <textarea asp-for="Instructions" class="form-control" placeholder="Instructions" style="height: 200px"></textarea>
+        <label asp-for="Instructions"></label>
         <span asp-validation-for="Instructions" class="text-danger"></span>
     </div>
-    <div class="mb-3">
-        <label asp-for="ImageUrl" class="form-label"></label>
-        <input asp-for="ImageUrl" class="form-control" />
+    <div class="form-floating mb-3">
+        <input asp-for="ImageUrl" class="form-control" placeholder="Image URL" />
+        <label asp-for="ImageUrl"></label>
     </div>
-    <div class="form-check mb-3">
-        <input asp-for="IsFree" class="form-check-input" />
-        <label asp-for="IsFree" class="form-check-label"></label>
-    </div>
-    @if (User.IsInRole("Admin"))
-    {
-        <div class="form-check mb-3">
-            <input asp-for="IsApproved" class="form-check-input" />
-            <label asp-for="IsApproved" class="form-check-label"></label>
+    <div class="d-flex flex-wrap gap-4 mb-3">
+        <div class="form-check">
+            <input asp-for="IsFree" class="form-check-input" />
+            <label asp-for="IsFree" class="form-check-label"></label>
         </div>
-    }
-    <button class="btn btn-warning" type="submit">Save Recipe</button>
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="form-check">
+                <input asp-for="IsApproved" class="form-check-input" />
+                <label asp-for="IsApproved" class="form-check-label"></label>
+            </div>
+        }
+    </div>
+    <button class="btn btn-brand" type="submit"><i class="fa-solid fa-floppy-disk me-2"></i>Save Recipe</button>
     <a class="btn btn-outline-secondary" asp-action="MyRecipes">Cancel</a>
 </form>
