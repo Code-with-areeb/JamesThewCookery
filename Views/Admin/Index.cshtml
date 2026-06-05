@@ -1,51 +1,240 @@
 @model AdminDashboardViewModel
 @{
     ViewData["Title"] = "Admin Dashboard";
+    var recipeAccessTotal = Math.Max(1, Model.RecipeCount);
+    var freeRecipePercent = Math.Round((double)Model.FreeRecipeCount / recipeAccessTotal * 100);
+    var memberRecipePercent = Math.Round((double)Model.MemberRecipeCount / recipeAccessTotal * 100);
+    var tipAccessTotal = Math.Max(1, Model.TipCount);
+    var freeTipPercent = Math.Round((double)Model.FreeTipCount / tipAccessTotal * 100);
+    var memberTipPercent = Math.Round((double)Model.MemberTipCount / tipAccessTotal * 100);
 }
 
-<div class="container page-shell">
-<div class="row g-4">
-    <aside class="col-lg-3">
-        <partial name="_AdminNav" />
-    </aside>
-    <section class="col-lg-9">
-        <div class="page-heading mb-4">
-            <p class="eyebrow text-accent">Owner control room</p>
-            <h1>Admin Dashboard</h1>
-            <p>Protected owner area for James Thew.</p>
-        </div>
-        <div class="row g-3">
-            <div class="col-md-4">
-                <div class="metric-card">
-                    <h2 class="h5">Users</h2>
-                    <p class="display-6">@Model.UserCount</p>
+<div class="admin-dashboard-shell">
+    <div class="row g-4">
+        <aside class="col-xl-3 col-lg-4">
+            <partial name="_AdminNav" />
+        </aside>
+        <section class="col-xl-9 col-lg-8">
+            <div class="admin-hero" data-aos="fade-up">
+                <div>
+                    <p class="eyebrow">Owner control room</p>
+                    <h1>Welcome back, James Thew.</h1>
+                    <p>Manage the cookery platform, monitor content health, review community activity, and keep the member experience polished.</p>
+                </div>
+                <div class="admin-hero-actions">
+                    <a class="btn btn-brand" asp-controller="Recipes" asp-action="Create">
+                        <i class="fa-solid fa-plus me-2"></i>New Recipe
+                    </a>
+                    <a class="btn btn-ghost-light" asp-controller="Admin" asp-action="CreateContest">
+                        <i class="fa-solid fa-trophy me-2"></i>New Contest
+                    </a>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="metric-card">
-                    <h2 class="h5">Recipes</h2>
-                    <p class="display-6">@Model.RecipeCount</p>
+
+            <div class="admin-metric-grid">
+                <article class="admin-metric-card" data-aos="fade-up">
+                    <span><i class="fa-solid fa-users"></i></span>
+                    <small>Total users</small>
+                    <strong>@Model.UserCount</strong>
+                    <p>@Model.ActiveUserCount active accounts</p>
+                </article>
+                <article class="admin-metric-card accent" data-aos="fade-up" data-aos-delay="80">
+                    <span><i class="fa-solid fa-utensils"></i></span>
+                    <small>Recipes</small>
+                    <strong>@Model.RecipeCount</strong>
+                    <p>@Model.MemberRecipeCount member-only lessons</p>
+                </article>
+                <article class="admin-metric-card" data-aos="fade-up" data-aos-delay="160">
+                    <span><i class="fa-solid fa-lightbulb"></i></span>
+                    <small>Tips</small>
+                    <strong>@Model.TipCount</strong>
+                    <p>@Model.FreeTipCount free learning tips</p>
+                </article>
+                <article class="admin-metric-card danger" data-aos="fade-up" data-aos-delay="240">
+                    <span><i class="fa-solid fa-eye-slash"></i></span>
+                    <small>Hidden content</small>
+                    <strong>@Model.HiddenRecipeCount</strong>
+                    <p>Recipes waiting for visibility changes</p>
+                </article>
+            </div>
+
+            <div class="row g-4 mt-1">
+                <div class="col-xl-7" data-aos="fade-up">
+                    <div class="admin-panel h-100">
+                        <div class="admin-panel-header">
+                            <div>
+                                <p class="eyebrow text-accent">Content operations</p>
+                                <h2>Recipe access breakdown</h2>
+                            </div>
+                            <a class="text-link" asp-controller="Admin" asp-action="Recipes">Manage recipes</a>
+                        </div>
+                        <div class="access-breakdown">
+                            <div>
+                                <div class="d-flex justify-content-between">
+                                    <strong>Free recipes</strong>
+                                    <span>@Model.FreeRecipeCount / @Model.RecipeCount</span>
+                                </div>
+                                <div class="progress premium-progress">
+                                    <div class="progress-bar free-bar" style="width:@freeRecipePercent%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="d-flex justify-content-between">
+                                    <strong>Members only</strong>
+                                    <span>@Model.MemberRecipeCount / @Model.RecipeCount</span>
+                                </div>
+                                <div class="progress premium-progress">
+                                    <div class="progress-bar member-bar" style="width:@memberRecipePercent%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="d-flex justify-content-between">
+                                    <strong>Free tips</strong>
+                                    <span>@Model.FreeTipCount / @Model.TipCount</span>
+                                </div>
+                                <div class="progress premium-progress">
+                                    <div class="progress-bar free-bar" style="width:@freeTipPercent%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="d-flex justify-content-between">
+                                    <strong>Member tips</strong>
+                                    <span>@Model.MemberTipCount / @Model.TipCount</span>
+                                </div>
+                                <div class="progress premium-progress">
+                                    <div class="progress-bar member-bar" style="width:@memberTipPercent%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-5" data-aos="fade-up" data-aos-delay="100">
+                    <div class="admin-panel h-100">
+                        <div class="admin-panel-header">
+                            <div>
+                                <p class="eyebrow text-accent">Quick actions</p>
+                                <h2>Control center</h2>
+                            </div>
+                        </div>
+                        <div class="quick-action-grid">
+                            <a asp-controller="Admin" asp-action="Users"><i class="fa-solid fa-user-gear"></i><span>Users</span></a>
+                            <a asp-controller="Admin" asp-action="Tips"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Tips</span></a>
+                            <a asp-controller="Admin" asp-action="Announcements"><i class="fa-solid fa-bullhorn"></i><span>Announcements</span></a>
+                            <a asp-controller="Admin" asp-action="FAQs"><i class="fa-solid fa-circle-question"></i><span>FAQ</span></a>
+                            <a asp-controller="Admin" asp-action="ContestEntries"><i class="fa-solid fa-inbox"></i><span>Entries</span></a>
+                            <a asp-controller="Admin" asp-action="Feedback"><i class="fa-solid fa-comments"></i><span>Feedback</span></a>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="metric-card">
-                    <h2 class="h5">Tips</h2>
-                    <p class="display-6">@Model.TipCount</p>
+
+            <div class="row g-4 mt-1">
+                <div class="col-xl-8" data-aos="fade-up">
+                    <div class="admin-panel h-100">
+                        <div class="admin-panel-header">
+                            <div>
+                                <p class="eyebrow text-accent">Latest recipes</p>
+                                <h2>Recently published dishes</h2>
+                            </div>
+                            <span class="admin-chip">@Model.RecipeCount total</span>
+                        </div>
+                        <div class="admin-table-list">
+                            @foreach (var recipe in Model.RecentRecipes)
+                            {
+                                <div class="admin-table-row">
+                                    <div>
+                                        <strong>@recipe.Title</strong>
+                                        <small>@(recipe.Author?.FullName ?? "Unknown") · @recipe.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</small>
+                                    </div>
+                                    <span class="mini-badge @(recipe.IsFree ? "free" : "member")">@(recipe.IsFree ? "Free" : "Member")</span>
+                                    <span class="admin-status @(recipe.IsApproved ? "ok" : "muted")">@(recipe.IsApproved ? "Approved" : "Hidden")</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="admin-panel h-100">
+                        <div class="admin-panel-header">
+                            <div>
+                                <p class="eyebrow text-accent">Community</p>
+                                <h2>Live signals</h2>
+                            </div>
+                        </div>
+                        <div class="signal-stack">
+                            <div>
+                                <i class="fa-solid fa-trophy"></i>
+                                <strong>@Model.OpenContestCount</strong>
+                                <span>Open contests</span>
+                            </div>
+                            <div>
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <strong>@Model.ContestEntryCount</strong>
+                                <span>Contest entries</span>
+                            </div>
+                            <div>
+                                <i class="fa-solid fa-bullhorn"></i>
+                                <strong>@Model.AnnouncementCount</strong>
+                                <span>Announcements</span>
+                            </div>
+                            <div>
+                                <i class="fa-solid fa-circle-question"></i>
+                                <strong>@Model.FAQCount</strong>
+                                <span>FAQ records</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="metric-card">
-                    <h2 class="h5">Contests</h2>
-                    <p class="display-6">@Model.ContestCount</p>
+
+            <div class="row g-4 mt-1">
+                <div class="col-lg-6" data-aos="fade-up">
+                    <div class="admin-panel h-100">
+                        <div class="admin-panel-header">
+                            <div>
+                                <p class="eyebrow text-accent">Contests</p>
+                                <h2>Contest activity</h2>
+                            </div>
+                            <a class="text-link" asp-controller="Admin" asp-action="Contests">Manage</a>
+                        </div>
+                        <div class="activity-list">
+                            @foreach (var contest in Model.RecentContests)
+                            {
+                                <article>
+                                    <div>
+                                        <strong>@contest.Title</strong>
+                                        <span>@contest.Entries.Count entries · ends @contest.EndsAt.ToLocalTime().ToString("dd MMM")</span>
+                                    </div>
+                                    <span class="admin-status @(contest.Status == ContestStatus.Open ? "ok" : "muted")">@contest.Status</span>
+                                </article>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="admin-panel h-100">
+                        <div class="admin-panel-header">
+                            <div>
+                                <p class="eyebrow text-accent">Feedback</p>
+                                <h2>Recent messages</h2>
+                            </div>
+                            <span class="admin-chip">@Model.FeedbackCount total</span>
+                        </div>
+                        <div class="feedback-preview-list">
+                            @foreach (var feedback in Model.RecentFeedback)
+                            {
+                                <article>
+                                    <div class="feedback-avatar">@feedback.Name.Substring(0, 1).ToUpperInvariant()</div>
+                                    <div>
+                                        <strong>@feedback.Name</strong>
+                                        <p>@feedback.Message</p>
+                                    </div>
+                                </article>
+                            }
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="metric-card">
-                    <h2 class="h5">Feedback</h2>
-                    <p class="display-6">@Model.FeedbackCount</p>
-                </div>
-            </div>
-        </div>
-    </section>
-</div>
+        </section>
+    </div>
 </div>

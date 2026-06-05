@@ -25,10 +25,40 @@ public class AdminController : Controller
         return View(new AdminDashboardViewModel
         {
             UserCount = await _userManager.Users.CountAsync(),
+            ActiveUserCount = await _userManager.Users.CountAsync(user => user.IsActive),
             RecipeCount = await _context.Recipes.CountAsync(),
+            FreeRecipeCount = await _context.Recipes.CountAsync(recipe => recipe.IsFree),
+            MemberRecipeCount = await _context.Recipes.CountAsync(recipe => !recipe.IsFree),
+            HiddenRecipeCount = await _context.Recipes.CountAsync(recipe => !recipe.IsApproved),
             TipCount = await _context.Tips.CountAsync(),
+            FreeTipCount = await _context.Tips.CountAsync(tip => tip.IsFree),
+            MemberTipCount = await _context.Tips.CountAsync(tip => !tip.IsFree),
             ContestCount = await _context.Contests.CountAsync(),
-            FeedbackCount = await _context.Feedbacks.CountAsync()
+            OpenContestCount = await _context.Contests.CountAsync(contest => contest.Status == ContestStatus.Open),
+            ContestEntryCount = await _context.ContestEntries.CountAsync(),
+            AnnouncementCount = await _context.Announcements.CountAsync(),
+            FeedbackCount = await _context.Feedbacks.CountAsync(),
+            FAQCount = await _context.FAQs.CountAsync(),
+            RecentRecipes = await _context.Recipes
+                .Include(recipe => recipe.Author)
+                .OrderByDescending(recipe => recipe.CreatedAt)
+                .Take(5)
+                .ToListAsync(),
+            RecentTips = await _context.Tips
+                .Include(tip => tip.Author)
+                .OrderByDescending(tip => tip.CreatedAt)
+                .Take(4)
+                .ToListAsync(),
+            RecentContests = await _context.Contests
+                .Include(contest => contest.Entries)
+                .OrderByDescending(contest => contest.StartsAt)
+                .Take(4)
+                .ToListAsync(),
+            RecentFeedback = await _context.Feedbacks
+                .Include(feedback => feedback.User)
+                .OrderByDescending(feedback => feedback.CreatedAt)
+                .Take(4)
+                .ToListAsync()
         });
     }
 

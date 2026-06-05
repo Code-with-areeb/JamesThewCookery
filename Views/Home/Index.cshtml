@@ -1,74 +1,548 @@
+@model JamesThewCookery.ViewModels.HomeViewModel
+
 @{
     ViewData["Title"] = "Home";
+    var heroImage = "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1800&q=85";
 }
 
-<section class="hero-section">
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-        <div class="row align-items-end">
-            <div class="col-xl-8 col-lg-9">
-                <p class="eyebrow">Cookery lessons, recipes, and contests</p>
-                <h1>James Thew Cookery Recipe Website</h1>
-                <p class="lead">
-                    Learn confident home cooking through free recipes, member-only collections,
-                    practical kitchen tips, and community cooking contests.
+<section class="home-hero" style="background-image: linear-gradient(90deg, rgba(18, 23, 21, 0.93), rgba(18, 23, 21, 0.62), rgba(18, 23, 21, 0.2)), url('@heroImage');">
+    <div class="container home-hero-inner">
+        <div class="row align-items-center g-5">
+            <div class="col-xl-7 col-lg-8" data-aos="fade-up">
+                <div class="hero-kicker">
+                    <span class="pulse-dot"></span>
+                    Live EF Core recipe platform
+                </div>
+                <h1>Cook like a pro with James Thew.</h1>
+                <p class="hero-copy">
+                    Premium recipes, practical kitchen tips, cooking contests, announcements, feedback,
+                    memberships, and admin-controlled content in one complete ASP.NET Core MVC website.
                 </p>
-                <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-brand btn-lg" asp-controller="Recipes" asp-action="Index">Browse Recipes</a>
-                    <a class="btn btn-ghost-light btn-lg" asp-controller="Tips" asp-action="Index">View Tips</a>
-                    <a class="btn btn-ghost-light btn-lg" asp-controller="Contests" asp-action="Index">Join Contests</a>
+                <div class="hero-actions">
+                    <a class="btn btn-brand btn-lg" asp-controller="Recipes" asp-action="Index">
+                        <i class="fa-solid fa-utensils me-2"></i>Explore Recipes
+                    </a>
+                    <a class="btn btn-ghost-light btn-lg" asp-controller="Account" asp-action="Register">
+                        <i class="fa-solid fa-user-plus me-2"></i>Join as Member
+                    </a>
+                    <a class="btn btn-ghost-light btn-lg" asp-controller="Contests" asp-action="Index">
+                        <i class="fa-solid fa-trophy me-2"></i>View Contests
+                    </a>
+                </div>
+            </div>
+            <div class="col-xl-5 col-lg-4" data-aos="fade-left">
+                <div class="hero-glass-card">
+                    <div class="d-flex justify-content-between align-items-start gap-3">
+                        <div>
+                            <p class="eyebrow mb-1">Today's showcase</p>
+                            <h2 class="h4 mb-2">Database powered demo</h2>
+                            <p class="text-white-50 mb-0">This landing page is loaded from seeded SQL Server tables.</p>
+                        </div>
+                        <i class="fa-solid fa-database hero-glass-icon"></i>
+                    </div>
+                    <div class="hero-stat-grid mt-4">
+                        <div>
+                            <strong>@Model.RecipeCount</strong>
+                            <span>Recipes</span>
+                        </div>
+                        <div>
+                            <strong>@Model.TipCount</strong>
+                            <span>Tips</span>
+                        </div>
+                        <div>
+                            <strong>@Model.ContestCount</strong>
+                            <span>Contests</span>
+                        </div>
+                        <div>
+                            <strong>@Model.MemberCount</strong>
+                            <span>Users</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<section class="container about-band">
-    <div class="row g-4 align-items-center">
-        <div class="col-lg-5">
-            <img class="about-photo" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80" alt="Chef preparing fresh ingredients in a kitchen" />
+@if (Model.Announcements.Any())
+{
+    <section class="announcement-strip">
+        <div class="container">
+            <div class="announcement-track">
+                <span class="announcement-label"><i class="fa-solid fa-bullhorn"></i> Live announcements</span>
+                @foreach (var announcement in Model.Announcements)
+                {
+                    <span class="announcement-item">@announcement.Title: @announcement.Message</span>
+                }
+            </div>
         </div>
-        <div class="col-lg-7">
-            <p class="eyebrow text-accent">About James Thew</p>
-            <h2 class="section-title">Practical cooking for people who want repeatable results.</h2>
-            <p class="section-copy">
-                James Thew focuses on simple methods, reliable techniques, and recipes that home cooks
-                can repeat confidently. The site combines free learning material with a richer member
-                library and a contest area for the cooking community.
-            </p>
+    </section>
+}
+
+<section class="container landing-section compact-section">
+    <div class="section-heading text-center mx-auto" data-aos="fade-up">
+        <p class="eyebrow text-accent">Complete platform</p>
+        <h2 class="section-title">Not just a recipe page. A full cooking product.</h2>
+        <p class="section-copy">Use this section to explain the complete scope of your eProject in a clean, visual way.</p>
+    </div>
+    <div class="platform-grid">
+        <article class="platform-tile tall" data-aos="fade-up">
+            <i class="fa-solid fa-utensils"></i>
+            <h3>Recipe Library</h3>
+            <p>Free and members-only dishes with images, author relationship, ingredients, and cooking steps.</p>
+        </article>
+        <article class="platform-tile" data-aos="fade-up" data-aos-delay="80">
+            <i class="fa-solid fa-lightbulb"></i>
+            <h3>Tips Hub</h3>
+            <p>Short searchable techniques for practical kitchen learning.</p>
+        </article>
+        <article class="platform-tile" data-aos="fade-up" data-aos-delay="160">
+            <i class="fa-solid fa-trophy"></i>
+            <h3>Contests</h3>
+            <p>Guest and member participation with entry tracking.</p>
+        </article>
+        <article class="platform-tile wide" data-aos="fade-up" data-aos-delay="240">
+            <i class="fa-solid fa-gauge-high"></i>
+            <h3>Admin Dashboard</h3>
+            <p>James Thew can manage users, recipes, tips, announcements, feedback, FAQs, contest entries, and winners.</p>
+        </article>
+        <article class="platform-tile" data-aos="fade-up" data-aos-delay="320">
+            <i class="fa-solid fa-credit-card"></i>
+            <h3>Subscription</h3>
+            <p>Monthly and yearly member plans for premium access.</p>
+        </article>
+    </div>
+</section>
+
+<section class="feature-showcase landing-section">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="showcase-window">
+                    <div class="showcase-toolbar">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="showcase-panel">
+                        <div class="showcase-row">
+                            <i class="fa-solid fa-user-shield"></i>
+                            <div>
+                                <strong>Admin role</strong>
+                                <small>Protected dashboard and management routes</small>
+                            </div>
+                            <span>Active</span>
+                        </div>
+                        <div class="showcase-row">
+                            <i class="fa-solid fa-user-check"></i>
+                            <div>
+                                <strong>Member role</strong>
+                                <small>Profile, own recipes, own tips, premium access</small>
+                            </div>
+                            <span>Active</span>
+                        </div>
+                        <div class="showcase-row">
+                            <i class="fa-solid fa-eye"></i>
+                            <div>
+                                <strong>Guest mode</strong>
+                                <small>Free recipes, tips, contests, FAQ, feedback</small>
+                            </div>
+                            <span>Open</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <p class="eyebrow">Security and architecture</p>
+                <h2 class="section-title text-white">Explain the backend clearly from the front page.</h2>
+                <p class="text-white-50">
+                    The UI now highlights authentication, Identity roles, EF Core Code First, seeded accounts,
+                    LocalDB data, and role-based navigation without making the page look like documentation.
+                </p>
+                <div class="architecture-grid">
+                    <span><i class="fa-solid fa-key"></i> Identity login</span>
+                    <span><i class="fa-solid fa-cookie-bite"></i> Cookie auth</span>
+                    <span><i class="fa-solid fa-table"></i> EF Core tables</span>
+                    <span><i class="fa-solid fa-route"></i> MVC routes</span>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<section class="container pb-5">
-    <div class="section-heading">
-        <p class="eyebrow text-accent">What you can do</p>
-        <h2 class="section-title">Explore, cook, save, and compete.</h2>
+<section class="container landing-section">
+    <div class="section-heading" data-aos="fade-up">
+        <p class="eyebrow text-accent">Featured programs</p>
+        <h2 class="section-title">Premium cooking collections for a richer homepage.</h2>
+        <p class="section-copy">These polished cards make the front page feel like a real cooking platform instead of a plain school project.</p>
     </div>
-    <div class="row g-3">
-    <div class="col-md-4">
-        <div class="feature-card feature-card-lift h-100">
-            <div class="feature-icon">01</div>
-            <h2 class="h5">Free Access</h2>
-            <p>Guests can explore selected recipes and kitchen tips before joining.</p>
-            <a class="text-link" asp-controller="Recipes" asp-action="Index">Start browsing</a>
+    <div class="program-grid">
+        <article class="program-card" data-aos="fade-up">
+            <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&fit=crop&w=900&q=85" alt="Cooking basics ingredients" />
+            <div>
+                <span>Beginner</span>
+                <h3>Kitchen Confidence</h3>
+                <p>Knife safety, seasoning, pantry basics, and repeatable weekday cooking systems.</p>
+            </div>
+        </article>
+        <article class="program-card" data-aos="fade-up" data-aos-delay="120">
+            <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=85" alt="Chef working with fresh ingredients" />
+            <div>
+                <span>Member</span>
+                <h3>Weekend Masterclass</h3>
+                <p>Roasts, biryani, risotto, desserts, and plated meals for family gatherings.</p>
+            </div>
+        </article>
+        <article class="program-card" data-aos="fade-up" data-aos-delay="240">
+            <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=900&q=85" alt="Fresh vegetables and cooking preparation" />
+            <div>
+                <span>Community</span>
+                <h3>Contest Kitchen</h3>
+                <p>Monthly challenges, guest entries, member submissions, and admin winner announcements.</p>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="container landing-section">
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-5" data-aos="fade-right">
+            <img class="about-premium-photo" src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1100&q=85" alt="Chef plating a premium dish" />
+        </div>
+        <div class="col-lg-7" data-aos="fade-left">
+            <p class="eyebrow text-accent">About James Thew</p>
+            <h2 class="section-title">A cookery website that looks and behaves like a real product.</h2>
+            <p class="section-copy">
+                James Thew teaches reliable home cooking through free guest content, deeper member-only
+                lessons, search-friendly tips, contests, feedback, announcements, FAQs, and an admin area
+                for complete content control.
+            </p>
+            <div class="explain-grid">
+                <div>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <strong>Role based</strong>
+                    <span>Guest, Member, and Admin experiences.</span>
+                </div>
+                <div>
+                    <i class="fa-solid fa-lock"></i>
+                    <strong>Protected content</strong>
+                    <span>Free and members-only recipe access.</span>
+                </div>
+                <div>
+                    <i class="fa-solid fa-seedling"></i>
+                    <strong>Seeded data</strong>
+                    <span>Demo content enters the real database.</span>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="feature-card feature-card-lift h-100">
-            <div class="feature-icon">02</div>
-            <h2 class="h5">Member Recipes</h2>
-            <p>Registered members can access the full library and manage their own content.</p>
-            <a class="text-link" asp-controller="Subscriptions" asp-action="Select">View plans</a>
+</section>
+
+<section class="studio-band landing-section">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-5" data-aos="fade-right">
+                <p class="eyebrow">James Thew studio</p>
+                <h2 class="section-title text-white">A visual cooking experience for guests and members.</h2>
+                <p class="text-white-50">
+                    The landing page now gives a full product impression before users even open CRUD pages:
+                    cooking identity, content quality, membership value, contests, and admin-managed updates.
+                </p>
+                <div class="studio-checklist">
+                    <span><i class="fa-solid fa-circle-check"></i> Premium first impression</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Clear feature explanation</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Strong presentation story</span>
+                </div>
+            </div>
+            <div class="col-lg-7" data-aos="fade-left">
+                <div class="studio-collage">
+                    <img src="https://images.unsplash.com/photo-1556911073-38141963c9e0?auto=format&fit=crop&w=900&q=85" alt="Cooking ingredients arranged on a kitchen counter" />
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=900&q=85" alt="Chef cooking in a modern kitchen" />
+                    <img src="https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?auto=format&fit=crop&w=900&q=85" alt="Fresh plated meal on a table" />
+                </div>
+            </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="feature-card feature-card-lift h-100">
-            <div class="feature-icon">03</div>
-            <h2 class="h5">Admin Control</h2>
-            <p>James Thew can manage users, content, contests, feedback, announcements, and FAQ.</p>
-            <a class="text-link" asp-controller="Announcements" asp-action="Index">Announcements</a>
+</section>
+
+<section class="container landing-section">
+    <div class="section-heading" data-aos="fade-up">
+        <p class="eyebrow text-accent">Featured recipes</p>
+        <h2 class="section-title">Fresh dishes pulled from the Recipes table.</h2>
+        <p class="section-copy">Use this section in your presentation to explain EF Core relationships, author data, free/member flags, and image support.</p>
+    </div>
+    <div class="row g-4">
+        @foreach (var recipe in Model.FeaturedRecipes)
+        {
+            var recipeImage = recipe.ImageUrl ?? "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=85";
+            var canOpenRecipe = recipe.IsFree || User.Identity?.IsAuthenticated == true;
+            <div class="col-xl-4 col-md-6" data-aos="fade-up">
+                <article class="premium-recipe-card h-100">
+                    <div class="premium-card-image" style="background-image: url('@recipeImage');">
+                        <span class="access-badge @(recipe.IsFree ? "free" : "member")">
+                            @(recipe.IsFree ? "Free" : "Members Only")
+                        </span>
+                    </div>
+                    <div class="premium-card-body">
+                        <div class="card-meta">
+                            <span><i class="fa-regular fa-user"></i> @(recipe.Author?.FullName ?? "James Thew")</span>
+                            <span><i class="fa-regular fa-calendar"></i> @recipe.CreatedAt.ToString("MMM dd")</span>
+                        </div>
+                        <h3>@recipe.Title</h3>
+                        <p>@recipe.Description</p>
+                        @if (canOpenRecipe)
+                        {
+                            <a class="text-link" asp-controller="Recipes" asp-action="Details" asp-route-id="@recipe.Id">View recipe</a>
+                        }
+                        else
+                        {
+                            <a class="text-link" asp-controller="Account" asp-action="Login">Login to unlock</a>
+                        }
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+    <div class="text-center mt-4">
+        <a class="btn btn-outline-dark" asp-controller="Recipes" asp-action="Index">View all recipes</a>
+    </div>
+</section>
+
+<section class="container landing-section compact-section">
+    <div class="section-heading text-center mx-auto" data-aos="fade-up">
+        <p class="eyebrow text-accent">Learning path</p>
+        <h2 class="section-title">How a visitor moves through the platform.</h2>
+        <p class="section-copy">This gives you a clean story to present from guest view to member view to admin view.</p>
+    </div>
+    <div class="journey-line">
+        <article class="journey-step" data-aos="fade-up">
+            <span>01</span>
+            <h3>Guest explores</h3>
+            <p>Guest opens free recipes, tips, announcements, FAQs, and contests without login.</p>
+        </article>
+        <article class="journey-step" data-aos="fade-up" data-aos-delay="100">
+            <span>02</span>
+            <h3>User registers</h3>
+            <p>Register flow creates a secure Identity account and assigns the Member role.</p>
+        </article>
+        <article class="journey-step" data-aos="fade-up" data-aos-delay="200">
+            <span>03</span>
+            <h3>Member unlocks</h3>
+            <p>Member can access premium recipes, manage own recipes/tips, and maintain profile.</p>
+        </article>
+        <article class="journey-step" data-aos="fade-up" data-aos-delay="300">
+            <span>04</span>
+            <h3>Admin controls</h3>
+            <p>Admin manages users, content approval, contests, winners, feedback, announcements, and FAQ.</p>
+        </article>
+    </div>
+</section>
+
+<section class="tips-band landing-section">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-4" data-aos="fade-right">
+                <p class="eyebrow">Trending tips</p>
+                <h2 class="section-title text-white">Small techniques that make food better.</h2>
+                <p class="text-white-50">These cards are seeded in the Tips table and support free/member access flags.</p>
+                <a class="btn btn-brand mt-2" asp-controller="Tips" asp-action="Index">Open tips library</a>
+            </div>
+            <div class="col-lg-8">
+                <div class="row g-3">
+                    @foreach (var tip in Model.TrendingTips)
+                    {
+                        <div class="col-md-6" data-aos="zoom-in">
+                            <article class="tip-premium-card h-100">
+                                <div class="tip-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                                <div>
+                                    <span class="mini-badge @(tip.IsFree ? "free" : "member")">@(tip.IsFree ? "Free" : "Member")</span>
+                                    <h3>@tip.Title</h3>
+                                    <p>@tip.Content</p>
+                                </div>
+                            </article>
+                        </div>
+                    }
+                </div>
+            </div>
         </div>
     </div>
+</section>
+
+<section class="container landing-section">
+    <div class="section-heading" data-aos="fade-up">
+        <p class="eyebrow text-accent">Cooking contests</p>
+        <h2 class="section-title">Community features with entries and winner announcements.</h2>
+    </div>
+    <div class="row g-4">
+        @foreach (var contest in Model.ActiveContests)
+        {
+            var daysLeft = Math.Max(0, (contest.EndsAt.Date - DateTime.UtcNow.Date).Days);
+            <div class="col-lg-4" data-aos="fade-up">
+                <article class="contest-card h-100">
+                    <div class="contest-topline">
+                        <span class="mini-badge @(contest.Status == ContestStatus.Open ? "free" : "member")">@contest.Status</span>
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3>@contest.Title</h3>
+                    <p>@contest.Description</p>
+                    <div class="contest-stats">
+                        <div>
+                            <strong>@contest.Entries.Count</strong>
+                            <span>Entries</span>
+                        </div>
+                        <div>
+                            <strong>@daysLeft</strong>
+                            <span>Days left</span>
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(contest.WinnerName))
+                    {
+                        <div class="winner-ribbon">
+                            <i class="fa-solid fa-crown"></i> Winner: @contest.WinnerName
+                        </div>
+                    }
+                </article>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="container landing-section">
+    <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5" data-aos="fade-right">
+            <div class="database-explainer h-100">
+                <p class="eyebrow text-accent">Presentation ready</p>
+                <h2 class="section-title">Aap explain kar sakte ho: home page real database se aa raha hai.</h2>
+                <p>
+                    Counters, featured recipes, tips, contests, announcements, testimonials, and FAQs are
+                    all loaded through <strong>ApplicationDbContext</strong>. Seed data only adds missing records,
+                    so repeat runs do not duplicate the same demo content.
+                </p>
+                <div class="database-list">
+                    <span><i class="fa-solid fa-check"></i> Recipes + author relationship</span>
+                    <span><i class="fa-solid fa-check"></i> Free/member access badges</span>
+                    <span><i class="fa-solid fa-check"></i> Contests + entries + winner</span>
+                    <span><i class="fa-solid fa-check"></i> Testimonials from feedback</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7" data-aos="fade-left">
+            <div class="membership-panel h-100">
+                <div>
+                    <p class="eyebrow">Membership</p>
+                    <h2>Choose a plan and unlock the full kitchen.</h2>
+                    <p>Free users can browse selected content. Members get full recipes, premium tips, and profile access.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="price-card">
+                        <span>Monthly</span>
+                        <strong>$10</strong>
+                        <small>Best for demos and short learning sprints.</small>
+                    </div>
+                    <div class="price-card featured">
+                        <span>Yearly</span>
+                        <strong>$100</strong>
+                        <small>Full year access with better value.</small>
+                    </div>
+                </div>
+                <a class="btn btn-brand" asp-controller="Subscriptions" asp-action="Select">View subscription page</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container landing-section compact-section">
+    <div class="section-heading text-center mx-auto" data-aos="fade-up">
+        <p class="eyebrow text-accent">Demo talking points</p>
+        <h2 class="section-title">Presentation mein yeh points confidently explain karna.</h2>
+    </div>
+    <div class="talking-grid">
+        <article data-aos="fade-up">
+            <strong>01</strong>
+            <h3>Database se live data</h3>
+            <p>Home page records controller ke through ApplicationDbContext se load hotay hain.</p>
+        </article>
+        <article data-aos="fade-up" data-aos-delay="100">
+            <strong>02</strong>
+            <h3>Access control</h3>
+            <p>Guest free content dekhta hai, member premium content unlock karta hai, admin manage karta hai.</p>
+        </article>
+        <article data-aos="fade-up" data-aos-delay="200">
+            <strong>03</strong>
+            <h3>Seed data</h3>
+            <p>Startup par roles, users, recipes, tips, contests, FAQ, announcements, and feedback seed hotay hain.</p>
+        </article>
+        <article data-aos="fade-up" data-aos-delay="300">
+            <strong>04</strong>
+            <h3>MVC structure</h3>
+            <p>Controllers business flow handle karte hain, views Razor UI render karte hain, models database schema banate hain.</p>
+        </article>
+    </div>
+</section>
+
+<section class="testimonial-band landing-section">
+    <div class="container">
+        <div class="section-heading" data-aos="fade-up">
+            <p class="eyebrow">Feedback</p>
+            <h2 class="section-title text-white">Realistic testimonials from the Feedback table.</h2>
+        </div>
+        <div class="row g-4">
+            @foreach (var testimonial in Model.Testimonials)
+            {
+                <div class="col-lg-4" data-aos="fade-up">
+                    <article class="testimonial-card h-100">
+                        <i class="fa-solid fa-quote-left"></i>
+                        <p>@testimonial.Message</p>
+                        <strong>@testimonial.Name</strong>
+                        <span>@testimonial.CreatedAt.ToString("MMM dd, yyyy")</span>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="container landing-section">
+    <div class="row g-4">
+        <div class="col-lg-5" data-aos="fade-right">
+            <p class="eyebrow text-accent">FAQ</p>
+            <h2 class="section-title">Questions that help you explain the project.</h2>
+            <p class="section-copy">Seeded FAQs describe guest access, subscriptions, admin approval, contests, and database-driven content.</p>
+        </div>
+        <div class="col-lg-7" data-aos="fade-left">
+            <div class="accordion premium-accordion" id="homeFaq">
+                @for (var i = 0; i < Model.FAQs.Count; i++)
+                {
+                    var faq = Model.FAQs[i];
+                    var collapseId = $"faq-{i}";
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button @(i == 0 ? "" : "collapsed")" type="button" data-bs-toggle="collapse" data-bs-target="#@collapseId" aria-expanded="@(i == 0 ? "true" : "false")" aria-controls="@collapseId">
+                                @faq.Question
+                            </button>
+                        </h3>
+                        <div id="@collapseId" class="accordion-collapse collapse @(i == 0 ? "show" : "")" data-bs-parent="#homeFaq">
+                            <div class="accordion-body">@faq.Answer</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="newsletter-section">
+    <div class="container" data-aos="zoom-in">
+        <div class="newsletter-card">
+            <div>
+                <p class="eyebrow text-accent">Next level demo</p>
+                <h2>Ready for presentation.</h2>
+                <p>Login as admin to manage content, or login as user to show member access and profile features.</p>
+            </div>
+            <div class="newsletter-actions">
+                <a class="btn btn-brand" asp-controller="Account" asp-action="Login">Login</a>
+                <a class="btn btn-outline-dark" asp-controller="Feedback" asp-action="Create">Give feedback</a>
+            </div>
+        </div>
     </div>
 </section>
